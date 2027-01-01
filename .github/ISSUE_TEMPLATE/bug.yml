@@ -1,0 +1,37 @@
+name: Something is broken
+description: Tell us what happened and how to see it again
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to see it again
+      placeholder: |
+        1. Hold Control and say ...
+        2. Let go
+    validations:
+      required: true
+  - type: input
+    id: system
+    attributes:
+      label: Mac and macOS version
+      placeholder: M2, macOS 15.5
+    validations:
+      required: true
+  - type: dropdown
+    id: mode
+    attributes:
+      label: Mode
+      options: [Fast, Accurate, Apple GPU, Not about a mode]
+  - type: textarea
+    id: log
+    attributes:
+      label: Last lines of debug.log
+      description: "From ~/Library/Application Support/phisphis/. It should not hold what you dictated, but read it before you paste it."
+      render: text
