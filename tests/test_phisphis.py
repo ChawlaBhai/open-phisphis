@@ -105,6 +105,19 @@ class AppTest(unittest.TestCase):
         self.url = f"http://127.0.0.1:{self.server.server_port}"
         self.sound = np.zeros((1600, 1), dtype="float32")
 
+    def test_dashboard_receives_current_cleanup_model_names(self):
+        app = make_app()
+        app.webview_eval = mock.Mock()
+        with mock.patch.object(phisphis, "CLEANUP_FAST", "fast:changed"), mock.patch.object(
+            phisphis, "CLEANUP_ACCURATE", "accurate:changed"
+        ):
+            app.send_app_info()
+
+        script = app.webview_eval.call_args.args[0]
+        info = json.loads(script[len("setAppInfo("):-1])
+        self.assertEqual(info["fast_model"], "fast:changed")
+        self.assertEqual(info["accurate_model"], "accurate:changed")
+
     def test_speech_becomes_clean_text_and_is_pasted(self):
         app = make_app(ollama_url=self.url)
         app.process_audio(self.sound)
