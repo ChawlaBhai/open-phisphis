@@ -275,8 +275,8 @@ class PhisPhisApp(rumps.App):
 
         # Quick Model Select Submenu
         self.model_menu = rumps.MenuItem("Active Model Engine")
-        self.model_fast = rumps.MenuItem("Fast (Qwen 1.5B)", callback=self.set_menu_mode_fast)
-        self.model_llama = rumps.MenuItem("Accurate (Llama 8B)", callback=self.set_menu_mode_llama)
+        self.model_fast = rumps.MenuItem(f"Fast ({CLEANUP_FAST})", callback=self.set_menu_mode_fast)
+        self.model_llama = rumps.MenuItem(f"Accurate ({CLEANUP_ACCURATE})", callback=self.set_menu_mode_llama)
         self.model_mlx = rumps.MenuItem("Apple GPU (your MLX model)", callback=self.set_menu_mode_mlx)
         self.model_menu.add(self.model_fast)
         self.model_menu.add(self.model_llama)
@@ -444,7 +444,12 @@ class PhisPhisApp(rumps.App):
             self.config["mode"] = "accurate-llama"
 
     def send_app_info(self):
-        info = {"version": __version__, "mlx_available": mlx_mode_available(self.config)}
+        info = {
+            "version": __version__,
+            "mlx_available": mlx_mode_available(self.config),
+            "fast_model": CLEANUP_FAST,
+            "accurate_model": CLEANUP_ACCURATE,
+        }
         self.webview_eval(f"setAppInfo({json.dumps(info)})")
 
     def save_config(self):
