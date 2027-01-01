@@ -1109,6 +1109,12 @@
       });
     }
 
+    const HOTKEY_LABELS = {
+      ctrl: 'Control',
+      cmd: 'Command',
+      opt_space: 'Option+Space'
+    };
+
     function applySettingsToUI(config) {
       document.getElementById('settings-hotkey').value = config.hotkey || 'ctrl';
       document.getElementById('settings-autopaste').checked = config.auto_paste !== false;
@@ -1131,6 +1137,10 @@
       // Update onboarding key dropdown selection to match
       const obHotkey = document.getElementById('onboarding-hotkey-select');
       if (obHotkey) obHotkey.value = config.hotkey || 'ctrl';
+
+      if (historyCache.length === 0) {
+        renderHistoryList(historyCache);
+      }
     }
 
     // Audio Playback
@@ -1221,7 +1231,9 @@
       historyCache = historyArray || [];
       const container = document.getElementById('history-list');
       if (!historyArray || historyArray.length === 0) {
-        container.innerHTML = `<div class="empty-state">No transcripts recorded yet. Hold Control to start dictating!</div>`;
+        const hotkey = document.getElementById('settings-hotkey').value;
+        const hotkeyLabel = HOTKEY_LABELS[hotkey] || HOTKEY_LABELS.ctrl;
+        container.innerHTML = `<div class="empty-state">No transcripts recorded yet. Hold ${escapeHtml(hotkeyLabel)} to start dictating!</div>`;
         return;
       }
 
