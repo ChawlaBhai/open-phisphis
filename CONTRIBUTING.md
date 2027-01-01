@@ -1,5 +1,7 @@
 # Contributing
 
+Be kind: the [code of conduct](CODE_OF_CONDUCT.md) applies here. New here? Pick something from the [good first tasks](docs/GOOD-FIRST-ISSUES.md).
+
 Bug reports and small, focused pull requests are welcome. For a bigger change, open an issue first so we can agree on the idea before you spend time on it.
 
 1. Set the project up as described in [README.md](README.md).
