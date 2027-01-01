@@ -5,25 +5,25 @@
 faster-whisper==1.2.1
 # Its own dependencies, pinned too: newer PyAV releases break faster-whisper 1.2.1
 av==17.0.1
-ctranslate2==4.7.2
-onnxruntime==1.26.0
-tokenizers==0.22.2
-huggingface-hub==1.16.1
+ctranslate2==4.9.5
+onnxruntime==1.32.0
+tokenizers==1.0.1
+huggingface-hub==2.8.0
 
 # Audio capture and WAV files
-numpy==2.4.6
-sounddevice==0.5.5
-soundfile==0.13.1
+numpy==2.6.0
+sounddevice==0.5.6
+soundfile==0.14.0
 
 # Menu bar app, hotkey listener and paste
 rumps==0.4.0
 pynput==1.8.2
 
 # Cocoa bridges: AppKit, Foundation, ApplicationServices, WebKit
-pyobjc-core==12.1
-pyobjc-framework-Cocoa==12.1
-pyobjc-framework-ApplicationServices==12.1
-pyobjc-framework-WebKit==12.1
+pyobjc-core==13.1
+pyobjc-framework-Cocoa==13.1
+pyobjc-framework-ApplicationServices==13.1
+pyobjc-framework-WebKit==13.1
 
 # Talks to Ollama on localhost
 requests==2.34.2
