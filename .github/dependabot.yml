@@ -1,6 +1,8 @@
 version: 2
 updates:
   - package-ecosystem: pip
+    # Versions are pinned as a set that works together. Only security updates come by themselves.
+    open-pull-requests-limit: 0
     directory: /
     schedule:
       interval: monthly
