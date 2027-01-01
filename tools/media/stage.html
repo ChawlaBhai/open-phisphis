@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Stage for the README pictures</title>
+<!-- Drawn by render.py. The pill is the app's own notch.html, the windows are pictures taken by record.py. -->
+<style>
+  @font-face { font-family: 'Plus Jakarta Sans'; src: url('/assets/fonts/plus-jakarta-sans-latin.woff2') format('woff2'); font-weight: 200 800; }
+  @font-face { font-family: 'JetBrains Mono'; src: url('/assets/fonts/jetbrains-mono-latin.woff2') format('woff2'); font-weight: 400 500; }
+  :root { --bg: #0f1626; --line: #26314a; --text: #f1f5f9; --soft: #a3b1c9; --blue: #60a5fa; --drop: #f59eb0; --good: #34d399; }
+  * { box-sizing: border-box; margin: 0; }
+  body { font-family: 'Plus Jakarta Sans', sans-serif; color: var(--text); background: transparent; -webkit-font-smoothing: antialiased; }
+  .scene { display: none; position: relative; overflow: hidden; background: var(--bg); color: var(--text); }
+  iframe { border: 0; background: transparent; color-scheme: normal; }
+  .window { overflow: hidden; border-radius: 14px; border: 1px solid #33405c; background: #0a0d14; }
+  .bar { height: 40px; display: flex; align-items: center; justify-content: center; position: relative; background: #1a2233; color: var(--soft); font-size: 15px; font-weight: 600; }
+  .bar::before { content: ''; position: absolute; left: 16px; width: 12px; height: 12px; border-radius: 50%; background: #55627d; box-shadow: 20px 0 #55627d, 40px 0 #55627d; }
+  .window img { display: block; width: 100%; }
+  .label { font-size: 20px; font-weight: 700; color: var(--blue); }
+  .word.drop { color: var(--drop); }
+  .word.cut { text-decoration: line-through; text-decoration-thickness: 3px; }
+
+  #hero { width: 1200px; height: 675px; }
+  #hero .note { position: absolute; left: 48px; right: 48px; top: 40px; height: 385px; background: #fbfcfe; color: #111827; border-color: #fbfcfe; }
+  #hero .note .bar { background: #e9edf4; color: #5b6780; }
+  #hero .note .bar::before { background: #c3cbd9; box-shadow: 20px 0 #c3cbd9, 40px 0 #c3cbd9; }
+  #hero .typed { padding: 30px 40px; font-size: 36px; line-height: 1.4; font-weight: 500; letter-spacing: -0.01em; }
+  #hero .cursor { display: inline-block; width: 4px; height: 42px; background: #2563eb; vertical-align: -8px; margin-left: 4px; }
+  #landed { border-radius: 8px; }
+  #hero iframe { position: absolute; left: 600px; top: 372px; width: 400px; height: 130px; transform: translate(-50%, -50%) scale(2); }
+  .key { position: absolute; left: 48px; top: 484px; width: 190px; height: 138px; border-radius: 20px; background: #e9edf4; color: #1f2937; box-shadow: 0 10px 0 #8d9ab3; padding: 18px 20px; display: flex; flex-direction: column; justify-content: space-between; font-weight: 700; }
+  .key b { font-size: 34px; text-align: right; line-height: 1; } .key span { font-size: 27px; }
+  .key.down { transform: translateY(8px); background: #60a5fa; color: #06101f; box-shadow: 0 2px 0 #2b5fa8; }
+  #hero .heard { position: absolute; left: 282px; right: 48px; top: 478px; }
+  #hero .label { font-size: 25px; } #hero .heard p { font-size: 34px; line-height: 1.4; margin-top: 8px; font-weight: 500; }
+
+  #history { width: 1200px; height: 836px; padding: 44px 110px 0; }
+  #settings, #models { width: 1000px; height: 640px; padding: 36px 40px 0; }
+  #settings .window, #models .window { height: 568px; }
+
+  #pills { width: 1200px; height: 250px; }
+  #pills .row { display: grid; grid-template-columns: repeat(4, 1fr); padding: 52px 30px 0; text-align: center; }
+  #pills .cell { position: relative; height: 170px; } #pills iframe { position: absolute; left: 50%; top: 34px; width: 400px; height: 130px; transform: translate(-50%, -50%) scale(1.45); }
+  #pills b { position: absolute; left: 0; right: 0; top: 92px; font-size: 23px; } #pills span { position: absolute; left: 0; right: 0; top: 126px; font-size: 19px; color: var(--soft); }
+
+  #hinglish { width: 1200px; height: 424px; padding: 46px 56px; }
+  #hinglish .label { font-size: 25px; } #hinglish p { font-size: 37px; line-height: 1.42; margin: 10px 0 34px; font-weight: 500; color: var(--soft); }
+  #hinglish p.clean { color: var(--text); font-weight: 600; } #hinglish .clean-label { color: var(--good); }
+
+  #flow { width: 1200px; height: 600px; padding: 0; }
+  #flow.light { --bg: #f4f7fc; --line: #c9d4e6; --text: #0f172a; --soft: #475569; --blue: #1d4ed8; --good: #047857; --card: #ffffff; }
+  #flow.dark { --card: #18223a; }
+  #flow .models { position: absolute; left: 352px; right: 352px; top: 30px; height: 84px; border: 2px dashed var(--line); border-radius: 16px; text-align: center; padding-top: 12px; }
+  #flow .models b { font-size: 22px; } #flow .models span { display: block; font-size: 18px; color: var(--soft); }
+  #flow .mac { position: absolute; left: 36px; right: 36px; top: 182px; bottom: 34px; border: 3px solid var(--blue); border-radius: 24px; }
+  #flow .mac > .label { position: absolute; left: 26px; top: 18px; font-size: 26px; }
+  #flow .steps { position: absolute; left: 24px; right: 24px; top: 72px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 34px; }
+  #flow .step { background: var(--card); border: 2px solid var(--line); border-radius: 16px; padding: 18px; height: 190px; position: relative; }
+  #flow .step b { font-size: 24px; display: block; margin-bottom: 8px; } #flow .step span { font-size: 19px; line-height: 1.4; color: var(--soft); display: block; }
+  #flow .step:not(:last-child)::after { content: ''; position: absolute; right: -28px; top: 74px; border: 10px solid transparent; border-left: 14px solid var(--blue); border-right: 0; }
+  #flow .kept { position: absolute; left: 26px; right: 26px; bottom: 24px; font-size: 20px; color: var(--soft); } #flow .kept b { color: var(--text); }
+  #flow svg { position: absolute; left: 0; top: 0; }
+
+  #social { width: 1280px; height: 640px; }
+  #social img.logo { position: absolute; left: 76px; top: 84px; width: 104px; } #social h1 { position: absolute; left: 206px; top: 86px; font-size: 76px; letter-spacing: -0.03em; }
+  #social h2 { position: absolute; left: 80px; top: 232px; font-size: 62px; line-height: 1.18; letter-spacing: -0.025em; width: 1120px; }
+  #social p { position: absolute; left: 80px; top: 410px; font-size: 32px; color: var(--soft); }
+  #social iframe { position: absolute; left: 80px; top: 500px; width: 400px; height: 130px; transform-origin: 0 0; transform: scale(1.9) translate(-121px, -40px); }
+</style>
+</head>
+<body>
+
+<div class="scene" id="hero">
+  <div class="window note"><div class="bar">Message</div>
+    <div class="typed">Hi Priya,<br><span id="landed"></span><span class="cursor"></span></div></div>
+  <iframe src="/notch.html"></iframe>
+  <div class="key"><b>&#8963;</b><span>control</span></div>
+  <div class="heard"><div class="label" id="step"></div><p id="raw"></p></div>
+</div>
+
+<div class="scene" id="history"><div class="window"><div class="bar">phisphis Dashboard &amp; Settings</div><img src="/media/history.png" alt=""></div></div>
+
+<div class="scene" id="settings"><div class="window"><div class="bar">phisphis Dashboard &amp; Settings</div><img src="/media/settings.png" alt=""></div></div>
+
+<div class="scene" id="models"><div class="window"><div class="bar">phisphis Dashboard &amp; Settings</div><img src="/media/models.png" alt=""></div></div>
+
+<div class="scene" id="pills"><div class="row">
+  <div class="cell"><iframe src="/notch.html" data-state="recording"></iframe><b>You hold the key</b><span>the bars follow your voice</span></div>
+  <div class="cell"><iframe src="/notch.html" data-state="processing"></iframe><b>You let go</b><span>Whisper writes it down</span></div>
+  <div class="cell"><iframe src="/notch.html" data-state="cleaning"></iframe><b>Cleanup</b><span>the small model tidies it</span></div>
+  <div class="cell"><iframe src="/notch.html" data-state="pasting"></iframe><b>Done</b><span>pasted at your cursor</span></div>
+</div></div>
+
+<div class="scene" id="hinglish">
+  <div class="label">What Whisper heard</div><p id="hinglish-raw"></p>
+  <div class="label clean-label">What phisphis pasted</div><p class="clean" id="hinglish-clean"></p>
+</div>
+
+<div class="scene" id="flow">
+  <div class="models"><b>Hugging Face and Ollama</b><span>models come in, your words don't go out</span></div>
+  <svg width="1200" height="600" fill="none" stroke="var(--blue)" stroke-width="3" stroke-dasharray="7 7">
+    <path d="M460 116V242M740 116V242"/><path d="M450 232l10 12 10-12M730 232l10 12 10-12" stroke-dasharray="none"/>
+  </svg>
+  <div class="mac"><div class="label">Your Mac</div>
+    <div class="steps">
+      <div class="step"><b>1. Speak</b><span>Hold the key. The microphone is open only while you hold it.</span></div>
+      <div class="step"><b>2. Whisper</b><span>Turns the recording into text, on the CPU.</span></div>
+      <div class="step"><b>3. Cleanup</b><span>A small model in Ollama drops the "um"s and adds punctuation.</span></div>
+      <div class="step"><b>4. Paste</b><span>The text lands at your cursor, in any app.</span></div>
+    </div>
+    <div class="kept"><b>Kept as plain files on this Mac:</b> your last 30 dictations and your settings. You can clear them.</div>
+  </div>
+</div>
+
+<div class="scene" id="social">
+  <img class="logo" src="/assets/logo.png" alt=""><h1>phisphis</h1>
+  <h2>Hold a key, speak, and clean text lands at your cursor.</h2>
+  <p>Open-source dictation for the Mac. Your voice stays on it.</p>
+  <iframe src="/notch.html" data-state="recording"></iframe>
+</div>
+
+<script>
+  const $ = id => document.getElementById(id);
+  const plain = word => word.toLowerCase().replace(/[^a-z0-9]/g, '');
+
+  // Split the raw transcript into words and mark the ones the cleanup removed.
+  function markedWords(raw, clean) {
+    const a = raw.split(/\s+/), b = clean.split(/\s+/), same = (x, y) => plain(y).startsWith(plain(x)) && plain(x) !== '';
+    const best = Array.from({ length: a.length + 1 }, () => Array(b.length + 1).fill(0));
+    for (let i = a.length - 1; i >= 0; i--) for (let j = b.length - 1; j >= 0; j--)
+      best[i][j] = same(a[i], b[j]) ? 1 + best[i + 1][j + 1] : Math.max(best[i + 1][j], best[i][j + 1]);
+    const words = [];
+    for (let i = 0, j = 0; i < a.length; i++) {
+      while (j < b.length && best[i][j] === best[i][j + 1]) j++;
+      const kept = j < b.length && same(a[i], b[j]) && best[i][j] === 1 + best[i + 1][j + 1];
+      // "pak ka" that became "pakka" was joined, not removed
+      const joined = !kept && i > 0 && j > 0 && plain(a[i - 1]) + plain(a[i]) === plain(b[j - 1]);
+      if (kept) j++;
+      const span = document.createElement('span');
+      span.className = 'word' + (kept || joined ? '' : ' drop');
+      span.textContent = a[i];
+      words.push(span);
+    }
+    return words;
+  }
+
+  function fill(target, words) { target.replaceChildren(...words.flatMap(word => [word, ' '])); }
+
+  function seeded(win) { let n = 7; win.Math.random = () => (n = (n * 16807) % 2147483647) / 2147483647; }
+
+  // Move every running animation of the pill on by one frame, so the film does not depend on the clock.
+  function advance(doc, ms) {
+    for (const animation of doc.getAnimations()) {
+      animation.pause();
+      const end = animation.effect.getComputedTiming().endTime, next = (animation.currentTime || 0) + ms;
+      if (next >= end) animation.finish(); else animation.currentTime = next;
+    }
+  }
+
+  const hero = {
+    lead: 0.6, transcribe: 1.1, polish: 1.8, hold: 2.2, state: '',
+    prepare(run, fps) {
+      this.run = run; this.fps = fps; this.words = markedWords(run.raw, run.clean);
+      this.pill = document.querySelector('#hero iframe').contentWindow;
+      this.pill.setTimeout = () => 0; seeded(this.pill);
+      this.letGo = this.lead + run.seconds; this.polishAt = this.letGo + this.transcribe; this.pasteAt = this.polishAt + this.polish;
+      this.end = this.pasteAt + this.hold;
+      fill($('raw'), this.words);
+      return Math.round(this.end * fps);
+    },
+    frame(n) {
+      const t = n / this.fps, down = t >= this.lead && t < this.letGo, pill = this.pill;
+      const state = t < this.lead ? '' : t < this.letGo ? 'recording' : t < this.polishAt ? 'processing' : t < this.pasteAt ? 'cleaning' : t < this.pasteAt + 1.2 ? 'pasting' : 'hidden';
+      if (state !== this.state) { this.state = state; if (state) pill.setNotchState(state); }
+      if (down) pill.setVolume(this.run.volume[Math.min(Math.floor((t - this.lead) * this.fps), this.run.volume.length - 1)]);
+      advance(pill.document, 1000 / this.fps);
+      document.querySelector('.key').classList.toggle('down', down);
+      $('step').textContent = t < this.lead ? 'Hold the key and talk' : down ? 'You say' : t < this.polishAt ? 'Whisper writes down' : t < this.pasteAt ? 'The small model removes' : t < this.end - 0.4 ? 'Pasted at your cursor' : 'Hold the key and talk';
+      const spoken = (t - this.lead - 0.15) / (this.run.seconds - 0.5) * this.words.length;
+      this.words.forEach((word, i) => {
+        word.style.opacity = t >= this.end - 0.4 ? 0 : i < spoken ? (t >= this.pasteAt ? 0.45 : 1) : 0;
+        word.classList.toggle('cut', word.matches('.drop') && t >= this.polishAt + 0.3);
+        word.style.color = t >= this.polishAt ? '' : 'inherit';
+      });
+      const landed = t >= this.pasteAt && t < this.end - 0.2, glow = Math.max(0, 1 - (t - this.pasteAt) / 0.9);
+      $('landed').textContent = landed ? this.run.clean : '';
+      $('landed').style.background = landed ? `rgba(96,165,250,${(Math.round(glow * 6) / 6 * 0.35).toFixed(3)})` : '';
+      document.querySelector('#hero .cursor').style.opacity = down || t % 1 < 0.55 ? 1 : 0;
+    },
+  };
+
+  async function show(name, runs, theme) {
+    document.querySelectorAll('.scene').forEach(el => el.style.display = el.id === name ? 'block' : 'none');
+    if (theme) $(name).className = 'scene ' + theme;
+    await document.fonts.ready;
+    await Promise.all([...document.images].map(img => img.decode().catch(() => 0)));
+    fill($('hinglish-raw'), markedWords(runs.hinglish.raw, runs.hinglish.clean));
+    $('hinglish-raw').querySelectorAll('.drop').forEach(word => word.classList.add('cut'));
+    $('hinglish-clean').textContent = runs.hinglish.clean;
+    for (const frame of document.querySelectorAll('#' + name + ' iframe[data-state]')) {
+      const pill = frame.contentWindow;
+      pill.setTimeout = () => 0; seeded(pill);
+      pill.setNotchState(frame.dataset.state); pill.setVolume(80);
+      advance(pill.document, 300); advance(pill.document, 300);
+    }
+  }
+</script>
+</body>
+</html>
