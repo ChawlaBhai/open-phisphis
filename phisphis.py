@@ -47,7 +47,7 @@ def check_accessibility(prompt=False):
         log_debug(f"Accessibility check failed: {e}")
         return False
 
-__version__ = "0.1.0"
+__version__ = "1.0.0"
 
 # Settings, history and recordings live here. PHISPHIS_HOME moves the folder (the tests use it).
 APP_SUPPORT_DIR = os.path.expanduser(

@@ -47,7 +47,7 @@ app = BUNDLE(
     name='phisphis.app',
     icon='assets/logo.icns',
     bundle_identifier='org.example.phisphis',  # change this to your own
-    version='0.1.0',
+    version='1.0.0',
     info_plist={
         'NSMicrophoneUsageDescription': 'phisphis needs microphone access to record voice dictation.',
         'NSAccessibilityUsageDescription': 'phisphis needs accessibility permission to paste dictations directly at the cursor.',
