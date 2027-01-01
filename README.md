@@ -6,9 +6,7 @@
 
 **Hold a key, speak, let go. Clean text lands at your cursor, and your voice stays on your Mac.**
 
-[![Build and test](https://github.com/ChawlaBhai/open-phisphis/actions/workflows/ci.yml/badge.svg)](https://github.com/ChawlaBhai/open-phisphis/actions/workflows/ci.yml)
-[![Licence: Apache-2.0](https://img.shields.io/badge/licence-Apache--2.0-3b82f6)](LICENSE)
-![Platform: macOS on Apple Silicon](https://img.shields.io/badge/macOS-Apple%20Silicon-111827?logo=apple)
+[![Build and test](https://github.com/ChawlaBhai/open-phisphis/actions/workflows/ci.yml/badge.svg)](https://github.com/ChawlaBhai/open-phisphis/actions/workflows/ci.yml) [![Licence: Apache-2.0](https://img.shields.io/badge/licence-Apache--2.0-3b82f6)](LICENSE) ![Platform: macOS on Apple Silicon](https://img.shields.io/badge/macOS-Apple%20Silicon-111827?logo=apple)
 
 <img src="docs/media/hero.gif" width="100%" alt="The Control key is held down and a small pill shows the voice level. The spoken sentence is: So, ah, the train gets in at 6. So, um, let's meet at the, at the North Gate. After the key is released the filler words are crossed out, and this text appears in a message: So, the train gets in at 6:00. Let's meet at the North Gate.">
 
@@ -22,7 +20,7 @@ Many dictation tools send your voice to a server and ask for a monthly fee. phis
 
 ### It shows what it is doing
 
-A pill floats above the Dock while you dictate. You always see whether the microphone is open.
+A pill floats above the Dock while you dictate, with your voice level in it, and tells you which step is running.
 
 ![Four states of the pill. Dictating: you hold the key and the bars follow your voice. Transcribing: you let go and Whisper writes it down. Polishing: the small model tidies it. Inserted: the text is pasted at your cursor.](docs/media/pill-states.png)
 
