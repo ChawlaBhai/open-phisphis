@@ -1,0 +1,29 @@
+# What phisphis.py imports, pinned to the versions it was tested with
+# (Python 3.11 on an Apple Silicon Mac).
+
+# Speech to text (Whisper). Downloads its model from Hugging Face on first use.
+faster-whisper==1.2.1
+# Its own dependencies, pinned too: newer PyAV releases break faster-whisper 1.2.1
+av==17.0.1
+ctranslate2==4.7.2
+onnxruntime==1.26.0
+tokenizers==0.22.2
+huggingface-hub==1.16.1
+
+# Audio capture and WAV files
+numpy==2.4.6
+sounddevice==0.5.5
+soundfile==0.13.1
+
+# Menu bar app, hotkey listener and paste
+rumps==0.4.0
+pynput==1.8.2
+
+# Cocoa bridges: AppKit, Foundation, ApplicationServices, WebKit
+pyobjc-core==12.1
+pyobjc-framework-Cocoa==12.1
+pyobjc-framework-ApplicationServices==12.1
+pyobjc-framework-WebKit==12.1
+
+# Talks to Ollama on localhost
+requests==2.34.2

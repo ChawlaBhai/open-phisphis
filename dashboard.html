@@ -1,0 +1,1582 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>phisphis - Dashboard</title>
+  <style>
+    @font-face {
+      font-family: 'Plus Jakarta Sans';
+      src: url('assets/fonts/plus-jakarta-sans-latin.woff2') format('woff2');
+      font-weight: 200 800;
+    }
+    @font-face {
+      font-family: 'JetBrains Mono';
+      src: url('assets/fonts/jetbrains-mono-latin.woff2') format('woff2');
+      font-weight: 400 500;
+    }
+
+    :root {
+      --bg-base: #0a0d14;
+      --bg-surface: rgba(18, 22, 32, 0.65);
+      --border-color: rgba(255, 255, 255, 0.05);
+      --text-primary: #f1f5f9;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+
+      /* Elegant professional blue/slate gradient */
+      --accent-gradient: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+      --accent-glow: 0 4px 20px rgba(59, 130, 246, 0.2);
+      --accent-primary: #3b82f6;
+      --accent-secondary: #1d4ed8;
+
+      --border-radius: 12px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    html, body {
+      height: 100%;
+      margin: 0;
+      padding: 0;
+      overflow: hidden;
+    }
+
+    body {
+      background-color: var(--bg-base);
+      background-image:
+        radial-gradient(at 0% 0%, rgba(59, 130, 246, 0.08) 0px, transparent 50%),
+        radial-gradient(at 100% 100%, rgba(29, 78, 216, 0.04) 0px, transparent 50%);
+      color: var(--text-primary);
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Webview Layout Wrapper */
+    .app-wrapper {
+      display: flex;
+      flex: 1;
+      height: 100%;
+      overflow: hidden;
+    }
+
+    /* Sidebar Navigation */
+    .sidebar {
+      width: 220px;
+      background: rgba(10, 13, 20, 0.9);
+      backdrop-filter: blur(30px);
+      -webkit-backdrop-filter: blur(30px);
+      border-right: 1px solid var(--border-color);
+      display: flex;
+      flex-direction: column;
+      padding: 24px 16px;
+      gap: 32px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding-left: 8px;
+    }
+
+    .brand-logo-img {
+      width: 28px;
+      height: 28px;
+      object-fit: contain;
+    }
+
+    .brand-title {
+      font-weight: 700;
+      font-size: 1.2rem;
+      letter-spacing: -0.02em;
+      color: #ffffff;
+    }
+
+    .nav-list {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      list-style: none;
+    }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 14px;
+      color: var(--text-secondary);
+      font-size: 0.82rem;
+      font-weight: 600;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      background: transparent;
+      border: none;
+      width: 100%;
+      text-align: left;
+    }
+
+    .nav-item:hover {
+      background: rgba(255, 255, 255, 0.03);
+      color: var(--text-primary);
+    }
+
+    .nav-item.active {
+      background: rgba(59, 130, 246, 0.08);
+      color: #ffffff;
+      border: 1px solid rgba(59, 130, 246, 0.15);
+    }
+
+    .nav-item svg {
+      width: 16px;
+      height: 16px;
+      stroke: currentColor;
+    }
+
+    /* Content Pane */
+    .content-area {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      background: rgba(10, 13, 20, 0.2);
+      overflow-y: auto;
+      padding: 32px 40px;
+    }
+
+    .content-area::-webkit-scrollbar {
+      width: 8px;
+    }
+
+    .content-area::-webkit-scrollbar-track {
+      background: transparent;
+    }
+
+    .content-area::-webkit-scrollbar-thumb {
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 4px;
+    }
+
+    .content-area::-webkit-scrollbar-thumb:hover {
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    /* Onboarding Screen */
+    .onboarding-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: #060911;
+      background-image:
+        radial-gradient(at 50% 0%, rgba(59, 130, 246, 0.12) 0px, transparent 50%),
+        radial-gradient(at 50% 100%, rgba(29, 78, 216, 0.06) 0px, transparent 50%);
+      z-index: 1000;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 40px;
+      overflow-y: auto;
+    }
+
+    .onboarding-card {
+      width: 540px;
+      background: var(--bg-surface);
+      backdrop-filter: blur(30px);
+      -webkit-backdrop-filter: blur(30px);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 40px;
+      box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 24px;
+    }
+
+    .onboarding-logo-img {
+      width: 64px;
+      height: 64px;
+      object-fit: contain;
+    }
+
+    .onboarding-title {
+      font-size: 1.8rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .onboarding-subtitle {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      line-height: 1.5;
+      max-width: 420px;
+    }
+
+    /* Step Items */
+    .tutorial-steps {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      text-align: left;
+      width: 100%;
+      margin: 12px 0;
+    }
+
+    .step-item {
+      display: flex;
+      gap: 16px;
+      background: rgba(255, 255, 255, 0.01);
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      padding: 12px 16px;
+      align-items: center;
+    }
+
+    .step-num {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: rgba(59, 130, 246, 0.08);
+      border: 1px solid rgba(59, 130, 246, 0.2);
+      color: #60a5fa;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 0.8rem;
+      flex-shrink: 0;
+    }
+
+    .step-content h4 {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: white;
+    }
+
+    .step-content p {
+      font-size: 0.76rem;
+      color: var(--text-secondary);
+      margin-top: 1px;
+    }
+
+    /* Buttons */
+    .btn {
+      background: var(--accent-gradient);
+      border: none;
+      color: white;
+      font-weight: 600;
+      font-size: 0.85rem;
+      padding: 10px 22px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      box-shadow: var(--accent-glow);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn:hover {
+      opacity: 0.95;
+    }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border-color);
+      color: var(--text-primary);
+      box-shadow: none;
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.06);
+    }
+
+    /* Views */
+    .view-pane {
+      display: none;
+      flex-direction: column;
+      gap: 24px;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .view-pane.active {
+      display: flex;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(3px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .view-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .view-title {
+      font-size: 1.4rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .status-banner {
+      background: rgba(59, 130, 246, 0.04);
+      border: 1px solid rgba(59, 130, 246, 0.1);
+      border-radius: 10px;
+      padding: 14px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .status-info {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .status-indicator {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+    }
+
+    .status-indicator.offline {
+      background: #ef4444;
+      box-shadow: 0 0 8px rgba(239, 68, 68, 0.3);
+    }
+
+    .status-indicator.online {
+      background: #10b981;
+      box-shadow: 0 0 8px rgba(16, 185, 129, 0.3);
+    }
+
+    .status-lbl {
+      font-weight: 700;
+      font-size: 0.85rem;
+    }
+
+    /* Settings UI Grid */
+    .grid-settings {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+
+    .card {
+      background: var(--bg-surface);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid var(--border-color);
+      border-radius: var(--border-radius);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .card-title {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: white;
+      border-bottom: 1px solid var(--border-color);
+      padding-bottom: 10px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .form-group label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+    }
+
+    .form-control {
+      background: rgba(0, 0, 0, 0.25);
+      border: 1px solid var(--border-color);
+      border-radius: 6px;
+      color: var(--text-primary);
+      padding: 8px 12px;
+      font-size: 0.82rem;
+      outline: none;
+    }
+
+    .form-control:focus {
+      border-color: var(--accent-primary);
+    }
+
+    .checkbox-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      user-select: none;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    .checkbox-group input {
+      accent-color: var(--accent-primary);
+      width: 14px;
+      height: 14px;
+    }
+
+    /* Model Manager */
+    .models-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .model-row {
+      background: rgba(255, 255, 255, 0.01);
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .model-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .model-name-group h4 {
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    .model-name-group p {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      margin-top: 1px;
+    }
+
+    .model-status-badge {
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border-color);
+    }
+
+    .model-status-badge.installed {
+      background: rgba(16, 185, 129, 0.06);
+      border-color: rgba(16, 185, 129, 0.15);
+      color: #34d399;
+    }
+
+    .model-status-badge.downloading {
+      background: rgba(59, 130, 246, 0.06);
+      border-color: rgba(59, 130, 246, 0.15);
+      color: #60a5fa;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 5px;
+      background: rgba(255, 255, 255, 0.03);
+      border-radius: 10px;
+      overflow: hidden;
+      display: none;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--accent-gradient);
+      border-radius: 10px;
+    }
+
+    /* History view card list */
+    .history-timeline {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .history-card {
+      background: rgba(255, 255, 255, 0.01);
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .hist-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .hist-meta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .hist-tag {
+      font-size: 0.65rem;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 4px;
+      text-transform: uppercase;
+    }
+
+    .hist-tag.fast {
+      background: rgba(59, 130, 246, 0.06);
+      color: #60a5fa;
+      border: 1px solid rgba(59, 130, 246, 0.12);
+    }
+
+    .hist-tag.accurate {
+      background: rgba(59, 130, 246, 0.12);
+      color: #93c5fd;
+      border: 1px solid rgba(59, 130, 246, 0.2);
+    }
+
+    .hist-time {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+    }
+
+    .hist-body {
+      font-size: 0.82rem;
+      line-height: 1.45;
+    }
+
+    .hist-raw {
+      color: var(--text-secondary);
+      font-style: italic;
+      border-left: 2px solid var(--border-color);
+      padding-left: 8px;
+      margin-bottom: 6px;
+    }
+
+    .hist-clean {
+      color: var(--text-primary);
+      font-weight: 500;
+    }
+
+    .hist-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 2px;
+      border-top: 1px solid var(--border-color);
+      padding-top: 10px;
+    }
+
+    .left-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex: 1;
+    }
+
+    .right-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .play-btn, .stop-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border-color);
+      color: var(--text-primary);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .play-btn:hover, .stop-btn:hover {
+      background: rgba(59, 130, 246, 0.15);
+      border-color: var(--accent-primary);
+    }
+
+    .stop-btn {
+      display: none;
+      background: rgba(239, 68, 68, 0.1);
+      border-color: rgba(239, 68, 68, 0.2);
+      color: #f87171;
+    }
+
+    .stop-btn:hover {
+      background: rgba(239, 68, 68, 0.2);
+      border-color: #ef4444;
+      color: white;
+    }
+
+    /* Slider timeline */
+    .audio-slider {
+      flex: 1;
+      height: 4px;
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 2px;
+      outline: none;
+      -webkit-appearance: none;
+      display: none;
+      max-width: 200px;
+    }
+
+    .audio-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--accent-primary);
+      cursor: pointer;
+    }
+
+    .audio-time {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 40px;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="app-wrapper">
+
+    <!-- Sidebar Navigation -->
+    <nav class="sidebar">
+      <div class="brand">
+        <img src="assets/logo.png" class="brand-logo-img" alt="logo">
+        <span class="brand-title">phisphis</span>
+      </div>
+
+      <ul class="nav-list">
+        <li>
+          <button id="nav-history" class="nav-item active" onclick="switchPane('history')">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            History
+          </button>
+        </li>
+        <li>
+          <button id="nav-settings" class="nav-item" onclick="switchPane('settings')">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><circle cx="12" cy="12" r="3"/></svg>
+            Settings
+          </button>
+        </li>
+        <li>
+          <button id="nav-models" class="nav-item" onclick="switchPane('models')">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><rect x="5" y="5" width="14" height="14" rx="3"/><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/></svg>
+            AI Models
+          </button>
+        </li>
+        <li>
+          <button id="nav-tutorial" class="nav-item" onclick="switchPane('tutorial')">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.5v.5"/></svg>
+            Tutorial & Help
+          </button>
+        </li>
+        <li>
+          <button id="nav-privacy" class="nav-item" onclick="switchPane('privacy')">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+            Privacy
+          </button>
+        </li>
+      </ul>
+      <div id="app-version" style="margin-top: auto; padding: 0 12px; font-size: 0.72rem; color: var(--text-muted); font-family: 'JetBrains Mono', monospace;"></div>
+    </nav>
+
+    <!-- Main Content Pane -->
+    <main class="content-area">
+
+      <!-- SCREEN 1: History -->
+      <div id="pane-history" class="view-pane active">
+        <div class="view-header">
+          <h2 class="view-title">Transcription History</h2>
+          <div style="display: flex; align-items: center; gap: 16px;">
+            <label class="checkbox-group" title="When ticked, the recording of each new dictation is deleted once it has been transcribed. Recordings already saved are not touched.">
+              <input type="checkbox" id="history-discard-audio" onchange="setDiscardAudio(this.checked)">
+              Don't keep audio
+            </label>
+            <button class="btn btn-secondary btn-sm" onclick="clearAllHistory()">Clear All</button>
+          </div>
+        </div>
+
+        <div class="status-banner">
+          <div class="status-info">
+            <span class="status-indicator online" id="ollama-status-dot"></span>
+            <span class="status-lbl" id="ollama-status-txt">Ollama Online</span>
+          </div>
+          <span style="font-size: 0.75rem; color: var(--text-secondary);" id="active-backend-txt">Accurate Mode (Llama 8B)</span>
+        </div>
+
+        <div class="ollama-offline-banner" style="display: none; background: rgba(239, 68, 68, 0.08); border: 1px solid rgba(239, 68, 68, 0.15); border-radius: 10px; padding: 12px 16px; align-items: center; justify-content: space-between; gap: 12px; margin-top: 10px;">
+          <div style="font-size: 0.8rem; color: #f87171; font-weight: 500;">
+            ⚠️ Local Ollama is offline. Fast/Accurate cleanup formatting will fall back to raw transcripts.
+          </div>
+          <button class="btn btn-secondary btn-sm" onclick="sendPythonMessage('open_ollama_site')" style="border-color: rgba(239,68,68,0.3); color: #f87171; background: transparent; padding: 4px 10px; font-size: 0.75rem;">Download Ollama</button>
+        </div>
+
+        <div id="accessibility-status-banner" style="display: none;"></div>
+
+        <div class="history-timeline" id="history-list">
+          <div class="empty-state">No transcripts recorded yet. Hold Control to start dictating!</div>
+        </div>
+      </div>
+
+      <!-- SCREEN 2: Settings -->
+      <div id="pane-settings" class="view-pane">
+        <div class="view-header">
+          <h2 class="view-title">Settings</h2>
+          <button class="btn btn-sm" onclick="saveSettings()">Save Changes</button>
+        </div>
+
+        <div class="grid-settings">
+          <div class="card">
+            <h3 class="card-title">General Preferences</h3>
+
+            <div class="form-group">
+              <label>Global Dictation Key</label>
+              <select class="form-control" id="settings-hotkey">
+                <option value="ctrl">Hold Control Key (L/R)</option>
+                <option value="cmd">Hold Command Key (L/R)</option>
+                <option value="opt_space">Hold Option + Space</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label class="checkbox-group">
+                <input type="checkbox" id="settings-autopaste" checked>
+                Auto-paste directly to cursor
+              </label>
+            </div>
+
+            <div class="form-group">
+              <label class="checkbox-group">
+                <input type="checkbox" id="settings-autocopy" checked>
+                Auto-copy cleaned text to clipboard
+              </label>
+            </div>
+
+            <div class="form-group">
+              <label class="checkbox-group">
+                <input type="checkbox" id="settings-forcedhindi">
+                Always transcribe as Hindi (skips language detection)
+              </label>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3 class="card-title">AI Engine Config</h3>
+
+            <div class="form-group">
+              <label>Active Dictation Mode</label>
+              <select class="form-control" id="settings-mode" onchange="toggleMlxPathDisplay(this.value)">
+                <option value="fast">Fast (Whisper Base + Qwen 1.5B)</option>
+                <option value="accurate-llama">Accurate (Whisper Large + Llama 8B)</option>
+                <!-- The MLX mode is added by setAppInfo() only when its model folder is on this Mac -->
+              </select>
+            </div>
+
+            <div class="form-group" id="group-mlx-path" style="display: none;">
+              <label>Local MLX Model Directory Path</label>
+              <input type="text" class="form-control" id="settings-mlx-path" placeholder="~/models/my-mlx-model">
+            </div>
+
+            <div class="form-group">
+              <label>Ollama Server Endpoint</label>
+              <input type="text" class="form-control" id="settings-ollama-url" value="http://localhost:11434/api/generate">
+            </div>
+
+            <div class="form-group">
+              <label>macOS Accessibility Permission</label>
+              <div id="settings-accessibility-status">
+                <button class="btn btn-secondary btn-sm" onclick="requestAccessibilityPermission()" style="justify-content: center; width: 100%;">
+                  Check & Open System Permissions
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SCREEN 3: Models -->
+      <div id="pane-models" class="view-pane">
+        <div class="view-header">
+          <h2 class="view-title">Local AI Models</h2>
+        </div>
+
+        <div class="ollama-offline-banner" style="display: none; background: rgba(239, 68, 68, 0.08); border: 1px solid rgba(239, 68, 68, 0.15); border-radius: 10px; padding: 12px 16px; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px;">
+          <div style="font-size: 0.8rem; color: #f87171; font-weight: 500;">
+            ⚠️ Local Ollama is offline. Please launch the Ollama app to manage models.
+          </div>
+          <button class="btn btn-secondary btn-sm" onclick="sendPythonMessage('open_ollama_site')" style="border-color: rgba(239,68,68,0.3); color: #f87171; background: transparent; padding: 4px 10px; font-size: 0.75rem;">Download Ollama</button>
+        </div>
+
+        <div class="card">
+          <h3 class="card-title">Model Downloader & Manager</h3>
+          <p style="font-size: 0.78rem; color: var(--text-secondary); margin-bottom: 8px;">
+            Manage local models running inside Ollama. Make sure Ollama app is open in the background.
+          </p>
+
+          <div class="models-list">
+            <div class="model-row">
+              <div class="model-header">
+                <div class="model-name-group">
+                  <h4>Qwen 2.5 (1.5B)</h4>
+                  <p>Used for Fast Mode cleanup. Size: 986 MB</p>
+                </div>
+                <span class="model-status-badge" id="badge-fast">Checking...</span>
+              </div>
+              <div class="progress-track" id="track-fast">
+                <div class="progress-fill" id="fill-fast"></div>
+              </div>
+              <button class="btn btn-secondary btn-sm" id="btn-fast" onclick="downloadModel('fast')">Download Model</button>
+            </div>
+
+            <div class="model-row">
+              <div class="model-header">
+                <div class="model-name-group">
+                  <h4>Llama 3.1 (8B)</h4>
+                  <p>Used for Accurate Mode cleanup. Size: 4.7 GB</p>
+                </div>
+                <span class="model-status-badge" id="badge-accurate">Checking...</span>
+              </div>
+              <div class="progress-track" id="track-accurate">
+                <div class="progress-fill" id="fill-accurate"></div>
+              </div>
+              <button class="btn btn-secondary btn-sm" id="btn-accurate" onclick="downloadModel('accurate')">Download Model</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SCREEN 4: Tutorial -->
+      <div id="pane-tutorial" class="view-pane">
+        <div class="view-header">
+          <h2 class="view-title">Tutorial & Help</h2>
+        </div>
+
+        <div class="card">
+          <h3 class="card-title">How to Use phisphis</h3>
+          <div class="tutorial-steps">
+            <div class="step-item">
+              <div class="step-num">1</div>
+              <div class="step-content">
+                <h4>Place Cursor</h4>
+                <p>Click on any input field (Slack, Notes, Browser, Terminal, etc.) where you want to write text.</p>
+              </div>
+            </div>
+            <div class="step-item">
+              <div class="step-num">2</div>
+              <div class="step-content">
+                <h4>Hold Hotkey</h4>
+                <p>Press and <strong>hold</strong> the dictation hotkey (default is <span style="font-family: monospace; background: rgba(255,255,255,0.08); padding: 2px 6px; border-radius: 4px;">Control</span> key).</p>
+              </div>
+            </div>
+            <div class="step-item">
+              <div class="step-num">3</div>
+              <div class="step-content">
+                <h4>Speak & Dictate</h4>
+                <p>Speak naturally in English, Hindi, or Hinglish. Stutters, repeats, and filler words like "um", "uh" will be wiped out.</p>
+              </div>
+            </div>
+            <div class="step-item">
+              <div class="step-num">4</div>
+              <div class="step-content">
+                <h4>Release to Paste</h4>
+                <p>Release the hotkey. The app processes the audio locally and automatically types the formatted clean transcript at your cursor.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SCREEN 5: Privacy & Terms -->
+      <div id="pane-privacy" class="view-pane">
+        <div class="view-header">
+          <h2 class="view-title">Privacy</h2>
+        </div>
+
+        <div class="card">
+          <h3 class="card-title">Privacy, in plain words</h3>
+          <p style="font-size: 0.82rem; color: var(--text-secondary); line-height: 1.5;">
+            <strong>phisphis</strong> is a local-first dictation app. After the one-time model download, your voice and your text never leave your Mac.
+          </p>
+          <ul style="font-size: 0.8rem; color: var(--text-secondary); line-height: 1.5; padding-left: 20px; display: flex; flex-direction: column; gap: 8px;">
+            <li><strong>What runs on your Mac:</strong> Recording, speech-to-text (Whisper, on the CPU) and text cleanup (Llama/Qwen, through Ollama on this Mac) all happen here. Audio, raw transcripts and cleaned text are not sent to any server.</li>
+            <li><strong>When the internet is used:</strong> The Whisper speech model is downloaded from Hugging Face the first time it is needed, and the library may check there for it again when the model loads. Cleanup models are downloaded by Ollama when you press Download. None of these requests carry your audio or text. If you point the Ollama Server Endpoint at another computer, your text goes to that computer.</li>
+            <li><strong>No tracking or analytics:</strong> The app has no tracking SDKs, no analytics endpoints and no account.</li>
+            <li><strong>Permissions:</strong> Microphone, to hear you. Accessibility, to catch the hold-to-talk key and to paste at your cursor.</li>
+            <li><strong>What is kept:</strong> Everything is in <code>~/Library/Application Support/phisphis/</code>: the audio of your last 30 dictations in <code>recordings/</code> (plus any that failed to transcribe, until you press Clear All), their text in <code>history.json</code>, your settings in <code>config.json</code>, and a <code>debug.log</code> that notes what the app did but not what you said.</li>
+            <li><strong>How to clear it:</strong> Clear All deletes the history and its recordings. Tick "Don't keep audio" on the History screen to stop new recordings being kept. To remove everything, quit phisphis and delete that folder.</li>
+          </ul>
+        </div>
+      </div>
+
+    </main>
+
+  </div>
+
+  <!-- Onboarding Overlay -->
+  <div class="onboarding-overlay" id="onboarding-view">
+    <div class="onboarding-card">
+      <div class="brand" style="margin-bottom: -8px;">
+        <img src="assets/logo.png" class="onboarding-logo-img" alt="logo" style="width: 48px; height: 48px;">
+        <span class="brand-title" style="font-size: 1.4rem;">phisphis</span>
+      </div>
+
+      <!-- STEP 1: Welcome & Accessibility -->
+      <div id="onboarding-step-1" class="onboarding-step" style="display: flex; flex-direction: column; align-items: center; gap: 20px; width: 100%;">
+        <h2 style="font-weight: 800; font-size: 1.5rem; letter-spacing: -0.02em;">Welcome! Let's get set up</h2>
+        <p style="font-size: 0.88rem; color: var(--text-secondary); line-height: 1.5; max-width: 420px;">
+          phisphis is a local-first dictation app: once its models are downloaded, your voice and text stay on this Mac. Before we begin, it needs macOS Accessibility access to catch the hold-to-talk key and paste clean transcripts at your cursor. macOS will also ask for the Microphone the first time you dictate.
+        </p>
+
+        <div id="onboarding-accessibility-status" style="width: 100%;">
+          <!-- Rendered dynamically -->
+        </div>
+
+        <button class="btn btn-primary" onclick="goToOnboardingStep(2)" style="margin-top: 8px;">
+          Next: Set Up local AI Engine
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </button>
+      </div>
+
+      <!-- STEP 2: Local AI Engine (Ollama) -->
+      <div id="onboarding-step-2" class="onboarding-step" style="display: none; flex-direction: column; align-items: center; gap: 20px; width: 100%;">
+        <h2 style="font-weight: 800; font-size: 1.5rem; letter-spacing: -0.02em;">Configure Local AI Engine</h2>
+        <p style="font-size: 0.88rem; color: var(--text-secondary); line-height: 1.5; max-width: 420px;">
+          phisphis tidies your transcripts with a small model run by Ollama on this Mac. Without it you still get the raw transcript.
+        </p>
+
+        <div id="onboarding-ollama-status" style="width: 100%; display: flex; flex-direction: column; gap: 14px;">
+          <!-- Rendered dynamically -->
+        </div>
+
+        <div style="display: flex; gap: 12px; width: 100%; justify-content: center; margin-top: 8px;">
+          <button class="btn btn-secondary" onclick="goToOnboardingStep(1)">Back</button>
+          <button class="btn btn-secondary" onclick="goToOnboardingStep(3)" title="You can set up Ollama later from AI Models">Skip</button>
+          <button class="btn btn-primary" id="btn-onboarding-step-2-next" onclick="goToOnboardingStep(3)" disabled>
+            Next: Configure Hotkey
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- STEP 3: Hotkey Setup & Finished -->
+      <div id="onboarding-step-3" class="onboarding-step" style="display: none; flex-direction: column; align-items: center; gap: 20px; width: 100%;">
+        <h2 style="font-weight: 800; font-size: 1.5rem; letter-spacing: -0.02em;">Choose Your Trigger Key</h2>
+        <p style="font-size: 0.88rem; color: var(--text-secondary); line-height: 1.5; max-width: 420px;">
+          Select the hotkey you want to hold down to dictate. You can change this anytime in Settings.
+        </p>
+
+        <div class="form-group" style="width: 80%; text-align: left;">
+          <label style="font-size: 0.78rem; font-weight: 700; color: var(--text-secondary); text-transform: uppercase;">Dictation Trigger Key</label>
+          <select class="form-control" id="onboarding-hotkey-select" onchange="updateOnboardingHotkey(this.value)">
+            <option value="ctrl">Hold Control Key (L/R) [Recommended]</option>
+            <option value="cmd">Hold Command Key (L/R)</option>
+            <option value="opt_space">Hold Option + Space</option>
+          </select>
+        </div>
+
+        <div style="font-size: 0.82rem; color: #34d399; font-weight: 600; background: rgba(16, 185, 129, 0.05); padding: 12px; border-radius: 8px; border: 1px solid rgba(16, 185, 129, 0.1); width: 80%;">
+          🚀 You are all set! Press and hold your trigger key to dictate anywhere. Release to format and paste.
+        </div>
+
+        <div style="display: flex; gap: 12px; width: 100%; justify-content: center; margin-top: 8px;">
+          <button class="btn btn-secondary" onclick="goToOnboardingStep(2)">Back</button>
+          <button class="btn btn-primary" onclick="completeOnboarding()">Launch Dashboard</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let activeAudio = null;
+    let activeSlider = null;
+    let activeTimeDisplay = null;
+
+    function sendPythonMessage(action, args = {}) {
+      try {
+        if (window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers.phisphis) {
+          const payload = JSON.stringify({ action: action, args: args });
+          window.webkit.messageHandlers.phisphis.postMessage(payload);
+        }
+      } catch (e) {
+        console.error("Bridge transmission error:", e);
+      }
+    }
+
+    function switchPane(paneId) {
+      document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
+      document.querySelectorAll('.view-pane').forEach(el => el.classList.remove('active'));
+
+      document.getElementById('nav-' + paneId).classList.add('active');
+      document.getElementById('pane-' + paneId).classList.add('active');
+
+      if (paneId === 'history') {
+        sendPythonMessage('get_history');
+      } else if (paneId === 'settings') {
+        sendPythonMessage('get_settings');
+      } else if (paneId === 'models') {
+        sendPythonMessage('check_models_status');
+      }
+    }
+
+    function completeOnboarding() {
+      document.getElementById('onboarding-view').style.display = 'none';
+      sendPythonMessage('complete_onboarding');
+      switchPane('history');
+    }
+
+    function requestAccessibilityPermission() {
+      sendPythonMessage('request_accessibility');
+    }
+
+    // Sent by the app: its version, and whether the optional MLX model folder exists here
+    function setAppInfo(info) {
+      const label = document.getElementById('app-version');
+      if (label && info.version) label.innerText = 'phisphis v' + info.version;
+
+      const modeSelect = document.getElementById('settings-mode');
+      const existing = modeSelect.querySelector('option[value="accurate-mlx"]');
+      if (info.mlx_available && !existing) {
+        const opt = document.createElement('option');
+        opt.value = 'accurate-mlx';
+        opt.innerText = 'Apple GPU (Whisper Large + your MLX model)';
+        modeSelect.appendChild(opt);
+      } else if (!info.mlx_available && existing) {
+        existing.remove();
+      }
+    }
+
+    function setDiscardAudio(discard) {
+      sendPythonMessage('set_keep_audio', { keep: !discard });
+    }
+
+    function toggleMlxPathDisplay(mode) {
+      const mlxGroup = document.getElementById('group-mlx-path');
+      if (mlxGroup) {
+        mlxGroup.style.display = (mode === 'accurate-mlx') ? 'block' : 'none';
+      }
+    }
+
+    function saveSettings() {
+      const hotkey = document.getElementById('settings-hotkey').value;
+      const autopaste = document.getElementById('settings-autopaste').checked;
+      const autocopy = document.getElementById('settings-autocopy').checked;
+      const forcedhindi = document.getElementById('settings-forcedhindi').checked;
+      const mode = document.getElementById('settings-mode').value;
+      const ollamaUrl = document.getElementById('settings-ollama-url').value;
+      const mlxPath = document.getElementById('settings-mlx-path').value;
+
+      sendPythonMessage('save_settings', {
+        hotkey: hotkey,
+        auto_paste: autopaste,
+        auto_copy: autocopy,
+        forced_hindi: forcedhindi,
+        mode: mode,
+        ollama_url: ollamaUrl,
+        mlx_model_path: mlxPath
+      });
+    }
+
+    function applySettingsToUI(config) {
+      document.getElementById('settings-hotkey').value = config.hotkey || 'ctrl';
+      document.getElementById('settings-autopaste').checked = config.auto_paste !== false;
+      document.getElementById('settings-autocopy').checked = config.auto_copy !== false;
+      document.getElementById('settings-forcedhindi').checked = config.forced_hindi === true;
+      document.getElementById('history-discard-audio').checked = config.keep_audio === false;
+      document.getElementById('settings-mode').value = config.mode || 'fast';
+      document.getElementById('settings-ollama-url').value = config.ollama_url || 'http://localhost:11434/api/generate';
+
+      const mlxPath = document.getElementById('settings-mlx-path');
+      if (mlxPath) {
+        mlxPath.value = config.mlx_model_path || '';
+      }
+      toggleMlxPathDisplay(config.mode || 'fast');
+
+      const backend = config.mode === 'fast' ? 'Fast Mode (Qwen 1.5B)' :
+                     (config.mode === 'accurate-llama' ? 'Accurate Mode (Llama 8B)' : 'Apple GPU Mode (your MLX model)');
+      document.getElementById('active-backend-txt').innerText = backend;
+
+      // Update onboarding key dropdown selection to match
+      const obHotkey = document.getElementById('onboarding-hotkey-select');
+      if (obHotkey) obHotkey.value = config.hotkey || 'ctrl';
+    }
+
+    // Audio Playback
+    function formatTime(seconds) {
+      if (isNaN(seconds)) return '0:00';
+      const m = Math.floor(seconds / 60);
+      const s = Math.floor(seconds % 60);
+      return m + ':' + (s < 10 ? '0' : '') + s;
+    }
+
+    function playAudio(idx) {
+      const cards = document.querySelectorAll('.history-timeline .history-card');
+      const card = cards[idx];
+
+      // If clicking play on the already active audio card, toggle stop it.
+      if (activeAudio && activeSlider && activeSlider.closest('.history-card') === card) {
+        stopActiveAudio();
+        return;
+      }
+
+      stopActiveAudio();
+      sendPythonMessage('get_audio_data', { index: idx });
+    }
+
+    function loadAndPlayAudio(base64Data, idx) {
+      stopActiveAudio(); // Safety stop to prevent overlapping threads
+
+      const dataUrl = `data:audio/wav;base64,${base64Data}`;
+      activeAudio = new Audio(dataUrl);
+
+      const cards = document.querySelectorAll('.history-timeline .history-card');
+      const card = cards[idx];
+      if (!card) return;
+
+      const playBtn = card.querySelector('.play-btn');
+      const stopBtn = card.querySelector('.stop-btn');
+      const slider = card.querySelector('.audio-slider');
+      const timeDisplay = card.querySelector('.audio-time');
+
+      playBtn.style.display = 'none';
+      stopBtn.style.display = 'inline-flex';
+      slider.style.display = 'block';
+
+      activeSlider = slider;
+      activeTimeDisplay = timeDisplay;
+
+      activeAudio.play();
+
+      activeAudio.ontimeupdate = () => {
+        if (activeAudio) {
+          const pct = (activeAudio.currentTime / activeAudio.duration) * 100;
+          slider.value = pct || 0;
+          timeDisplay.innerText = formatTime(activeAudio.currentTime) + ' / ' + formatTime(activeAudio.duration);
+        }
+      };
+
+      activeAudio.onended = () => {
+        stopActiveAudio();
+      };
+
+      // Allow scrubbing
+      slider.oninput = () => {
+        if (activeAudio) {
+          const seekTime = (slider.value / 100) * activeAudio.duration;
+          activeAudio.currentTime = seekTime;
+        }
+      };
+    }
+
+    function stopActiveAudio() {
+      if (activeAudio) {
+        activeAudio.pause();
+        activeAudio = null;
+      }
+      document.querySelectorAll('.audio-slider').forEach(s => s.style.display = 'none');
+      document.querySelectorAll('.stop-btn').forEach(b => b.style.display = 'none');
+      document.querySelectorAll('.play-btn').forEach(b => b.style.display = 'inline-flex');
+      document.querySelectorAll('.audio-time').forEach(t => t.innerText = '');
+    }
+
+    let historyCache = [];
+
+    function escapeHtml(text) {
+      return String(text || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    function renderHistoryList(historyArray) {
+      historyCache = historyArray || [];
+      const container = document.getElementById('history-list');
+      if (!historyArray || historyArray.length === 0) {
+        container.innerHTML = `<div class="empty-state">No transcripts recorded yet. Hold Control to start dictating!</div>`;
+        return;
+      }
+
+      container.innerHTML = historyArray.map((item, index) => {
+        const tagClass = item.mode && item.mode.includes('accurate') ? 'accurate' : 'fast';
+        const tagText = item.mode && item.mode.includes('accurate') ? 'Accurate' : 'Fast';
+        const audioControls = item.audio_path ? `
+          <div class="left-actions">
+            <button class="play-btn" onclick="playAudioByIndex(${index})" title="Play recording">
+              <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="3"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+            </button>
+            <button class="stop-btn" onclick="stopActiveAudio()" title="Stop">
+              <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="3"><rect x="4" y="4" width="16" height="16"/></svg>
+            </button>
+            <input type="range" class="audio-slider" min="0" max="100" value="0">
+            <span class="audio-time"></span>
+          </div>
+        ` : '';
+
+        return `
+          <div class="history-card">
+            <div class="hist-header">
+              <div class="hist-meta">
+                <span class="hist-tag ${tagClass}">${tagText} Mode</span>
+              </div>
+              <span class="hist-time">${escapeHtml(item.time)}</span>
+            </div>
+            <div class="hist-body">
+              <div class="hist-raw">"${escapeHtml(item.raw)}"</div>
+              <div class="hist-clean">${escapeHtml(item.clean)}</div>
+            </div>
+            <div class="hist-actions">
+              ${audioControls}
+              <div class="right-actions" style="gap: 6px;">
+                <button class="btn btn-secondary btn-sm" style="padding: 6px 12px; font-size: 0.75rem;" onclick="recleanHistoryByIndex(${index})" title="Re-run AI cleanup formatting">Reclean</button>
+                <button class="btn btn-secondary btn-sm" style="padding: 6px 12px; font-size: 0.75rem;" onclick="copyRawByIndex(${index})" title="Copy uncleaned transcript">Copy Raw</button>
+                <button class="btn btn-secondary btn-sm" style="padding: 6px 12px; font-size: 0.75rem;" onclick="copyToClipboardByIndex(${index})" title="Copy AI formatted text">Copy Clean</button>
+                <button class="btn btn-secondary btn-sm" style="padding: 6px 12px; font-size: 0.75rem;" onclick="repasteTextByIndex(${index})">Paste</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function playAudioByIndex(index) {
+      const item = historyCache[index];
+      if (item && item.audio_path) {
+        playAudio(index);
+      }
+    }
+
+    function repasteTextByIndex(index) {
+      const item = historyCache[index];
+      if (item) {
+        sendPythonMessage('repaste_text', { text: item.clean });
+      }
+    }
+
+    function copyToClipboardByIndex(index) {
+      const item = historyCache[index];
+      if (item) {
+        sendPythonMessage('copy_text', { text: item.clean });
+      }
+    }
+
+    function copyRawByIndex(index) {
+      const item = historyCache[index];
+      if (item) {
+        sendPythonMessage('copy_text', { text: item.raw });
+      }
+    }
+
+    function recleanHistoryByIndex(index) {
+      sendPythonMessage('reclean_history', { index: index });
+    }
+
+    function showOnboarding() {
+      goToOnboardingStep(1);
+      document.getElementById('onboarding-view').style.display = 'flex';
+    }
+
+    function goToOnboardingStep(stepNum) {
+      document.querySelectorAll('.onboarding-step').forEach(el => el.style.display = 'none');
+      document.getElementById('onboarding-step-' + stepNum).style.display = 'flex';
+
+      if (stepNum === 2) {
+        sendPythonMessage('check_models_status');
+      }
+    }
+
+    function updateOnboardingHotkey(value) {
+      sendPythonMessage('save_settings', { hotkey: value });
+    }
+
+    function clearAllHistory() {
+      sendPythonMessage('clear_history');
+    }
+
+    function downloadModel(slot) {
+      sendPythonMessage('download_model', { slot: slot });
+    }
+
+    let isOllamaOnline = false;
+
+    function setOllamaStatus(online) {
+      isOllamaOnline = online;
+      const dot = document.getElementById('ollama-status-dot');
+      const text = document.getElementById('ollama-status-txt');
+      const banners = document.querySelectorAll('.ollama-offline-banner');
+      if (online) {
+        dot.className = 'status-indicator online';
+        text.innerText = 'Ollama Online';
+        banners.forEach(b => b.style.display = 'none');
+      } else {
+        dot.className = 'status-indicator offline';
+        text.innerText = 'Ollama Offline';
+        banners.forEach(b => b.style.display = 'flex');
+      }
+
+      updateOnboardingOllamaState();
+    }
+
+    function updateOnboardingOllamaState() {
+      const container = document.getElementById('onboarding-ollama-status');
+      const nextBtn = document.getElementById('btn-onboarding-step-2-next');
+      if (!container) return;
+
+      if (!isOllamaOnline) {
+        container.innerHTML = `
+          <div style="display: flex; flex-direction: column; gap: 14px; align-items: center; background: rgba(239, 68, 68, 0.05); border: 1px solid rgba(239, 68, 68, 0.15); border-radius: 10px; padding: 20px; box-sizing: border-box;">
+            <div style="font-size: 0.85rem; color: #f87171; font-weight: 700; display: flex; align-items: center; gap: 8px;">
+              <span class="status-indicator offline"></span>
+              <span>Ollama is Offline</span>
+            </div>
+            <p style="font-size: 0.78rem; color: var(--text-secondary); text-align: center; line-height: 1.5; margin-top: -6px;">
+              Ollama must be installed and running on your Mac to run local AI processing.
+            </p>
+            <div style="display: flex; gap: 10px; margin-top: 4px;">
+              <button class="btn btn-secondary btn-sm" onclick="sendPythonMessage('open_ollama_site')">Download Ollama</button>
+              <button class="btn btn-sm" onclick="sendPythonMessage('check_models_status')">Check Again</button>
+            </div>
+          </div>
+        `;
+        if (nextBtn) nextBtn.setAttribute('disabled', 'true');
+      }
+    }
+
+    function setOnboardingModelsStatus(statusDict) {
+      if (!isOllamaOnline) return;
+      const container = document.getElementById('onboarding-ollama-status');
+      const nextBtn = document.getElementById('btn-onboarding-step-2-next');
+
+      if (!container) return;
+
+      const fastInstalled = statusDict.fast;
+
+      if (fastInstalled) {
+        container.innerHTML = `
+          <div style="display: flex; flex-direction: column; gap: 10px; align-items: center; background: rgba(16, 185, 129, 0.04); border: 1px solid rgba(16, 185, 129, 0.1); border-radius: 10px; padding: 16px; width: 100%; box-sizing: border-box;">
+            <div style="font-size: 0.85rem; color: #34d399; font-weight: 600; display: flex; align-items: center; gap: 8px;">
+              <span class="status-indicator online"></span>
+              <span>Default model qwen2.5:1.5b is ready!</span>
+            </div>
+          </div>
+        `;
+        if (nextBtn) nextBtn.removeAttribute('disabled');
+      } else {
+        container.innerHTML = `
+          <div style="display: flex; flex-direction: column; gap: 12px; align-items: center; background: rgba(245, 158, 11, 0.05); border: 1px solid rgba(245, 158, 11, 0.15); border-radius: 10px; padding: 16px; width: 100%; box-sizing: border-box;">
+            <div style="font-size: 0.82rem; color: #fbbf24; font-weight: 600;">
+              ⚠️ Default model (qwen2.5:1.5b) is missing.
+            </div>
+            <p style="font-size: 0.78rem; color: var(--text-secondary); text-align: center; margin-top: -4px;">
+              This small model (about 1 GB) cleans up your transcripts on this Mac.
+            </p>
+            <button class="btn btn-sm btn-primary" id="btn-onboarding-download" onclick="downloadOnboardingModel()">
+              Download Model
+            </button>
+            <div class="progress-track" id="track-onboarding-download" style="width: 100%; display: none;">
+              <div class="progress-fill" id="fill-onboarding-download" style="width: 0%;"></div>
+            </div>
+            <div id="onboarding-download-percent" style="font-size: 0.75rem; color: var(--text-secondary); display: none;">0%</div>
+          </div>
+        `;
+        if (nextBtn) nextBtn.setAttribute('disabled', 'true');
+      }
+    }
+
+    function downloadOnboardingModel() {
+      downloadModel('fast');
+    }
+
+    function updateDownloadProgress(slot, status, percent) {
+      const badge = document.getElementById('badge-' + slot);
+      const track = document.getElementById('track-' + slot);
+      const fill = document.getElementById('fill-' + slot);
+      const btn = document.getElementById('btn-' + slot);
+
+      const isOnboarding = document.getElementById('onboarding-view').style.display === 'flex';
+      if (isOnboarding && slot === 'fast' && status !== 'Not Installed') {
+        const obTrack = document.getElementById('track-onboarding-download');
+        const obFill = document.getElementById('fill-onboarding-download');
+        const obPercent = document.getElementById('onboarding-download-percent');
+        const obBtn = document.getElementById('btn-onboarding-download');
+
+        if (obTrack && obFill && obPercent && obBtn) {
+          obBtn.style.display = 'none';
+          obTrack.style.display = 'block';
+          obPercent.style.display = 'block';
+          obFill.style.width = percent + '%';
+          obPercent.innerText = `Downloading: ${percent}%`;
+
+          if (status === 'Error') {
+            obTrack.style.display = 'none';
+            obPercent.innerText = 'Download failed. Is Ollama running?';
+            obBtn.style.display = 'inline-flex';
+          } else if (status === 'Installed' || percent >= 100) {
+            obTrack.style.display = 'none';
+            obPercent.style.display = 'none';
+            setOnboardingModelsStatus({ fast: true });
+          }
+        }
+      }
+
+      if (status === 'Installed' || percent >= 100) {
+        if (badge) {
+          badge.innerText = 'Installed';
+          badge.className = 'model-status-badge installed';
+        }
+        if (track) track.style.display = 'none';
+        if (btn) btn.style.display = 'none';
+      } else if (status === 'Not Installed' || status === 'Error') {
+        const failed = status === 'Error';
+        if (badge) {
+          badge.innerText = failed ? 'Failed' : status;
+          badge.className = 'model-status-badge';
+        }
+        if (track) track.style.display = 'none';
+        if (btn) {
+          btn.style.display = 'inline-block';
+          btn.innerText = failed ? 'Retry Download' : 'Download Model';
+        }
+      } else {
+        if (badge) {
+          badge.innerText = `Downloading ${percent}%`;
+          badge.className = 'model-status-badge downloading';
+        }
+        if (track) track.style.display = 'block';
+        if (fill) fill.style.width = percent + '%';
+        if (btn) btn.style.display = 'none';
+      }
+    }
+
+    function setModelsStatus(statusDict) {
+      updateDownloadProgress('fast', statusDict.fast ? 'Installed' : 'Not Installed', 0);
+      updateDownloadProgress('accurate', statusDict.accurate ? 'Installed' : 'Not Installed', 0);
+      setOnboardingModelsStatus(statusDict);
+    }
+
+    function setAccessibilityStatus(trusted) {
+      const banner = document.getElementById('accessibility-status-banner');
+      const settingsStatus = document.getElementById('settings-accessibility-status');
+
+      // Update onboarding status
+      updateOnboardingAccessibilityState(trusted);
+
+      if (!banner) return;
+
+      banner.style.display = 'flex';
+      banner.style.alignItems = 'center';
+      banner.style.justifyContent = 'space-between';
+      banner.style.padding = '12px 16px';
+      banner.style.borderRadius = '10px';
+      banner.style.marginTop = '10px';
+      banner.style.gap = '12px';
+
+      if (trusted) {
+        banner.style.background = 'rgba(16, 185, 129, 0.04)';
+        banner.style.border = '1px solid rgba(16, 185, 129, 0.1)';
+        banner.innerHTML = `
+          <div style="font-size: 0.8rem; color: #34d399; font-weight: 500; display: flex; align-items: center; gap: 8px;">
+            <span class="status-indicator online"></span>
+            <span>macOS Accessibility: Permission Granted (Ready to Paste)</span>
+          </div>
+          <button class="btn btn-secondary btn-sm" onclick="requestAccessibilityPermission()" style="border-color: rgba(16, 185, 129, 0.2); color: #34d399; background: transparent; padding: 4px 10px; font-size: 0.75rem;">Test / Re-open</button>
+        `;
+
+        if (settingsStatus) {
+          settingsStatus.innerHTML = `
+            <div style="display: flex; align-items: center; justify-content: space-between; padding: 8px 12px; background: rgba(16, 185, 129, 0.04); border: 1px solid rgba(16, 185, 129, 0.1); border-radius: 8px; width: 100%; box-sizing: border-box;">
+              <span style="font-size: 0.78rem; color: #34d399; font-weight: 600;">✓ Granted</span>
+              <button class="btn btn-secondary btn-sm" onclick="requestAccessibilityPermission()" style="padding: 2px 8px; font-size: 0.7rem; border-color: rgba(16,185,129,0.2); color: #34d399; background: transparent;">System Settings</button>
+            </div>
+          `;
+        }
+      } else {
+        banner.style.background = 'rgba(245, 158, 11, 0.08)';
+        banner.style.border = '1px solid rgba(245, 158, 11, 0.15)';
+        banner.innerHTML = `
+          <div style="font-size: 0.8rem; color: #fbbf24; font-weight: 500; display: flex; align-items: center; gap: 8px;">
+            <span class="status-indicator offline" style="background: #fbbf24; box-shadow: 0 0 8px rgba(245, 158, 11, 0.3);"></span>
+            <span>macOS Accessibility: Permission Pending (Cannot Auto-paste)</span>
+          </div>
+          <button class="btn btn-secondary btn-sm" onclick="requestAccessibilityPermission()" style="border-color: rgba(245, 158, 11, 0.3); color: #fbbf24; background: transparent; padding: 4px 10px; font-size: 0.75rem;">Setup Accessibility</button>
+        `;
+
+        if (settingsStatus) {
+          settingsStatus.innerHTML = `
+            <div style="display: flex; align-items: center; justify-content: space-between; padding: 8px 12px; background: rgba(245, 158, 11, 0.08); border: 1px solid rgba(245, 158, 11, 0.15); border-radius: 8px; width: 100%; box-sizing: border-box;">
+              <span style="font-size: 0.78rem; color: #fbbf24; font-weight: 600;">⚠️ Pending</span>
+              <button class="btn btn-secondary btn-sm" onclick="requestAccessibilityPermission()" style="padding: 2px 8px; font-size: 0.7rem; border-color: rgba(245,158,11,0.3); color: #fbbf24; background: transparent;">Grant Access</button>
+            </div>
+          `;
+        }
+      }
+    }
+
+    function updateOnboardingAccessibilityState(trusted) {
+      const container = document.getElementById('onboarding-accessibility-status');
+      if (!container) return;
+
+      if (trusted) {
+        container.innerHTML = `
+          <div style="display: flex; align-items: center; justify-content: space-between; padding: 12px 16px; background: rgba(16, 185, 129, 0.04); border: 1px solid rgba(16, 185, 129, 0.1); border-radius: 10px; width: 100%; box-sizing: border-box;">
+            <div style="font-size: 0.85rem; color: #34d399; font-weight: 600; display: flex; align-items: center; gap: 8px;">
+              <span class="status-indicator online"></span>
+              <span>macOS Accessibility Granted!</span>
+            </div>
+            <button class="btn btn-secondary btn-sm" onclick="requestAccessibilityPermission()" style="border-color: rgba(16, 185, 129, 0.2); color: #34d399; background: transparent; padding: 4px 10px; font-size: 0.75rem;">System Settings</button>
+          </div>
+        `;
+      } else {
+        container.innerHTML = `
+          <div style="display: flex; flex-direction: column; gap: 12px; align-items: center; background: rgba(245, 158, 11, 0.05); border: 1px solid rgba(245, 158, 11, 0.15); border-radius: 10px; padding: 16px; width: 100%; box-sizing: border-box;">
+            <div style="font-size: 0.82rem; color: #fbbf24; font-weight: 600; display: flex; align-items: center; gap: 8px;">
+              <span class="status-indicator offline" style="background: #fbbf24; box-shadow: 0 0 8px rgba(245, 158, 11, 0.3);"></span>
+              <span>Accessibility Permission: Pending</span>
+            </div>
+            <button class="btn btn-secondary btn-sm" onclick="requestAccessibilityPermission()" style="border-color: rgba(245, 158, 11, 0.3); color: #fbbf24; background: transparent; padding: 6px 12px; font-size: 0.8rem; width: 80%; justify-content: center;">
+              Grant Accessibility Access
+            </button>
+          </div>
+        `;
+      }
+    }
+
+    window.onload = function() {
+      sendPythonMessage('app_ready');
+
+      // Auto-save settings on modification
+      document.querySelectorAll('#pane-settings input, #pane-settings select').forEach(el => {
+        el.addEventListener('change', saveSettings);
+      });
+    }
+  </script>
+</body>
+</html>

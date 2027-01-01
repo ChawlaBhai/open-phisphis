@@ -1,0 +1,2 @@
+# Only for the optional Apple GPU mode. See "Make it yours" in README.md.
+mlx-lm==0.31.3; platform_machine == "arm64"
